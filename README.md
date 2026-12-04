@@ -2,7 +2,7 @@
 
 Implementação em linguagem C e documentação formal de uma **Máquina de Turing determinística de fita única (infinita à direita)** que reconhece a linguagem do **Problema A3 (Mais `b` do que `a`)**:
 
-$$L = \{ a^i b^j : j > i \ge 0 \}$$
+$$L = \lbrace a^i b^j : j > i \ge 0 \rbrace$$
 
 Atividade em equipe desenvolvida para a disciplina de Linguagens Formais e Autômatos.
 
@@ -33,17 +33,17 @@ Atividade em equipe desenvolvida para a disciplina de Linguagens Formais e Autô
 
 $$M = (Q, \Sigma, \Gamma, \delta, q_0, q_a)$$
 
-- **$Q = \{q_0, q_1, q_2, q_3, q_4, q_a\}$**
+- $Q = \lbrace q_0, q_1, q_2, q_3, q_4, q_a \rbrace$
   - `q0`: Estado inicial; procura o próximo `a` livre para casar com um `b` ou detecta o fim do bloco de `a`s.
   - `q1`: Após marcar um `a` como `X`, avança à direita em busca do primeiro `b` livre.
   - `q2`: Após marcar um `b` como `Y`, retorna à esquerda até o `X` mais recente.
   - `q4`: Todos os `a`s já foram casados; pula os `Y`s à direita para confirmar se sobrou ao menos um `b` (e rejeita qualquer `a` fora de ordem).
   - `q3`: Já encontrou ao menos um `b` excedente; valida se restam apenas `b`s até o símbolo branco (`_`).
   - `qa`: Estado de aceitação.
-- **$\Sigma = \{a, b\}$** (alfabeto de entrada).
-- **$\Gamma = \{a, b, X, Y, \_ \}$** (alfabeto da fita, onde `_` representa o branco).
-- **$q_0$**: Estado inicial.
-- **$q_a$**: Estado de aceitação.
+- $\Sigma = \lbrace a, b \rbrace$ (alfabeto de entrada).
+- $\Gamma = \lbrace a, b, X, Y, \sqcup \rbrace$ (alfabeto da fita, onde $\sqcup$ — representado por `_` no código — é o branco).
+- $q_0$: Estado inicial.
+- $q_a$: Estado de aceitação.
 
 ### Tabela de Transição ($\delta$)
 
@@ -69,7 +69,7 @@ $$M = (Q, \Sigma, \Gamma, \delta, q_0, q_a)$$
 
 ## Classificação na Hierarquia de Chomsky
 
-A linguagem $L = \{ a^i b^j : j > i \ge 0 \}$ é **Livre de Contexto (Tipo 2)** e **não é Regular** (pelo Lema do Bombeamento para linguagens regulares). Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
+A linguagem $L = \lbrace a^i b^j : j > i \ge 0 \rbrace$ é **Livre de Contexto (Tipo 2)** e **não é Regular** (pelo Lema do Bombeamento para linguagens regulares). Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
 
 ---
 
