@@ -172,7 +172,15 @@
 </div>
 
 <h2>4 · Onde esta linguagem mora na hierarquia</h2>
-<p>A linguagem <i>L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }</i> é uma <b>linguagem livre de contexto (LLC)</b> (Tipo 2 na Hierarquia de Chomsky), mas <b>não é regular</b>. Pelo Lema do Bombeamento para linguagens regulares, nenhum autômato finito consegue comparar quantidades arbitrárias de <code>a</code>s e <code>b</code>s, pois isso exige memória não limitada. Uma máquina mais simples que bastaria para reconhecê-la é um <b>Autômato de Pilha Determinístico (APD)</b>, que empilha um símbolo para cada <code>a</code> lido, desempilha um para cada <code>b</code> e aceita se a pilha esvaziar e ainda restar ao menos um <code>b</code> até o fim da entrada.</p>
+<p>A linguagem <i>L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }</i> é uma <b>linguagem livre de contexto (LLC)</b> (Tipo 2 na Hierarquia de Chomsky), mas <b>não é regular</b>, como mostra o Lema do Bombeamento para linguagens regulares:</p>
+<ol class="proof">
+  <li>Suponha que <i>L</i> seja regular, com constante de bombeamento <i>p</i>.</li>
+  <li>Tome <i>w = a<sup>p</sup>b<sup>p+1</sup></i>. Como <i>w ∈ L</i> e <i>|w| ≥ p</i>, temos <i>w = xyz</i> com <i>|xy| ≤ p</i> e <i>|y| ≥ 1</i>.</li>
+  <li>Como <i>|xy| ≤ p</i>, o <i>y</i> só tem <code>a</code>s: <i>y = a<sup>k</sup></i>, com <i>k ≥ 1</i>.</li>
+  <li>Bombeando para cima: <i>xy<sup>2</sup>z = a<sup>p+k</sup>b<sup>p+1</sup></i>. Como <i>p + k ≥ p + 1</i>, a quantidade de <code>b</code> deixa de ser maior que a de <code>a</code>.</li>
+  <li>Logo <i>xy<sup>2</sup>z ∉ L</i>, o que é uma contradição. Portanto <i>L</i> não é regular.</li>
+</ol>
+<p>Uma máquina mais simples que bastaria para reconhecê-la é um <b>Autômato de Pilha Determinístico (APD)</b>, que empilha um símbolo para cada <code>a</code> lido, desempilha um para cada <code>b</code> e aceita se a pilha esvaziar e ainda restar ao menos um <code>b</code> até o fim da entrada.</p>
 
 <h2>5 · Os dois traços</h2>
 <p>A cabeça de leitura/escrita é indicada entre colchetes, como em <code>[a]bb</code>.</p>

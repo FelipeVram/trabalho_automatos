@@ -69,7 +69,15 @@ $$M = (Q, \Sigma, \Gamma, \delta, q_0, q_a)$$
 
 ## Classificação na Hierarquia de Chomsky
 
-A linguagem $L = \lbrace a^i b^j : j > i \ge 0 \rbrace$ é **Livre de Contexto (Tipo 2)** e **não é Regular** (pelo Lema do Bombeamento para linguagens regulares). Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
+A linguagem $L = \lbrace a^i b^j : j > i \ge 0 \rbrace$ é **Livre de Contexto (Tipo 2)** e **não é Regular**, como mostra o Lema do Bombeamento para linguagens regulares:
+
+1. Suponha que $L$ seja regular, com constante de bombeamento $p$.
+2. Tome $w = a^p b^{p+1}$. Como $w \in L$ e $|w| \ge p$, temos $w = xyz$ com $|xy| \le p$ e $|y| \ge 1$.
+3. Como $|xy| \le p$, o $y$ só tem `a`s: $y = a^k$, com $k \ge 1$.
+4. Bombeando para cima: $xy^2z = a^{p+k} b^{p+1}$. Como $p + k \ge p + 1$, a quantidade de `b` deixa de ser maior que a de `a`.
+5. Logo $xy^2z \notin L$, o que é uma contradição. Portanto $L$ não é regular.
+
+Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
 
 ---
 
