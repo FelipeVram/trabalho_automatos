@@ -132,13 +132,49 @@ bool run_turing_machine(const char *input, bool verbose) {
     size_t step = 0;
     size_t used_len = (len > 0) ? len : 1;
 
+    /* Cada linha do traco mostra o estado e a fita DEPOIS da regra daquela
+     * linha; a linha 0 e a configuracao inicial, sem regra aplicada. */
     if (verbose) {
         printf("\n=== Execucao para entrada: \"%s\" ===\n", input);
         printf("%-5s | %-4s | %-22s | %s\n", "Passo", "Est.", "Regra usada", "Fita");
         printf("------+------+------------------------+----------------\n");
+        /* "—" ocupa 1 coluna na tela, entao completamos com 21 espacos */
+        printf("%-5zu | %-4s | \xE2\x80\x94%21s | ", step, state_name(current), "");
+        print_tape(tape, head, used_len);
+        printf("\n");
     }
 
     while (1) {
+        char sym = tape[head];
+        Transition t = get_transition(current, sym);
+
+        if (!t.defined) {
+            if (verbose) {
+                printf("Resultado: %s (total: %zu transicoes)\n",
+                       (current == QA) ? "ACEITA" : "REJEITA", step);
+            }
+            free(tape);
+            return (current == QA);
+        }
+
+        char rule_buf[32];
+        if (verbose) {
+            snprintf(rule_buf, sizeof(rule_buf), "%s, %c -> %s, %c, %c",
+                     state_name(current), sym,
+                     state_name(t.next_state), t.write_sym,
+                     (t.move > 0) ? 'D' : 'E');
+        }
+
+        tape[head] = t.write_sym;
+        current = t.next_state;
+        if (t.move < 0 && head > 0) {
+            head--;
+        } else if (t.move > 0) {
+            head++;
+        }
+        step++;
+
+        /* Expande a fita antes de ler ou imprimir a nova posicao da cabeca */
         if (head >= cap) {
             size_t new_cap = cap * 2;
             char *tmp = (char*)realloc(tape, new_cap);
@@ -151,41 +187,13 @@ bool run_turing_machine(const char *input, bool verbose) {
             tape = tmp;
             cap = new_cap;
         }
-
-        char sym = tape[head];
-        Transition t = get_transition(current, sym);
-
-        if (!t.defined) {
-            if (verbose) {
-                printf("%-5zu | %-4s | %-22s | ", step, state_name(current), "(sem regra -> para)");
-                print_tape(tape, head, used_len);
-                printf("\nResultado: %s (total: %zu transicoes)\n",
-                       (current == QA) ? "ACEITA" : "REJEITA", step);
-            }
-            free(tape);
-            return (current == QA);
-        }
+        if (head >= used_len) used_len = head + 1;
 
         if (verbose) {
-            char rule_buf[32];
-            snprintf(rule_buf, sizeof(rule_buf), "%s, %c -> %s, %c, %c",
-                     state_name(current), sym,
-                     state_name(t.next_state), t.write_sym,
-                     (t.move > 0) ? 'D' : 'E');
             printf("%-5zu | %-4s | %-22s | ", step, state_name(current), rule_buf);
             print_tape(tape, head, used_len);
             printf("\n");
         }
-
-        tape[head] = t.write_sym;
-        current = t.next_state;
-        if (t.move < 0 && head > 0) {
-            head--;
-        } else if (t.move > 0) {
-            head++;
-        }
-        if (head >= used_len) used_len = head + 1;
-        step++;
     }
 }
 
