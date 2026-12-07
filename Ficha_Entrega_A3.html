@@ -81,6 +81,7 @@
   .badge { font-size: 8.5pt; font-weight: 700; border-radius: 4pt; padding: 2pt 6pt; margin-left: 4pt; }
   .ok { background: #dcfce7; color: #166534; }
   .no { background: #fee2e2; color: #991b1b; }
+  table.trace { break-inside: avoid; }
   table.trace th:nth-child(1) { width: 10%; }
   table.trace th:nth-child(2) { width: 14%; }
   table.trace th:nth-child(3) { width: 38%; }
@@ -183,19 +184,19 @@
 <p>Uma máquina mais simples que bastaria para reconhecê-la é um <b>Autômato de Pilha Determinístico (APD)</b>, que empilha um símbolo para cada <code>a</code> lido, desempilha um para cada <code>b</code> e aceita se a pilha esvaziar e ainda restar ao menos um <code>b</code> até o fim da entrada.</p>
 
 <h2>5 · Os dois traços</h2>
-<p>A cabeça de leitura/escrita é indicada entre colchetes, como em <code>[a]bb</code>.</p>
+<p>A cabeça de leitura/escrita é indicada entre colchetes, como em <code>[a]bb</code>. Cada linha mostra o estado e a fita <b>depois</b> de aplicar a regra daquela linha (a linha 0 é a configuração inicial).</p>
 
 <h3 class="trace-title">Entrada 1 (obrigatória): <code>abb</code> <span class="badge ok">ACEITA (i = 1, j = 2 → j &gt; i)</span></h3>
 <table class="trace">
   <thead><tr><th>Passo</th><th>Estado</th><th>Regra usada</th><th>Fita com a cabeça marcada</th></tr></thead>
   <tbody>
-    <tr><td>0</td><td><code>q0</code></td><td><code>q0, a → q1, X, D</code></td><td><code>[a]bb</code></td></tr>
-    <tr><td>1</td><td><code>q1</code></td><td><code>q1, b → q2, Y, E</code></td><td><code>X[b]b</code></td></tr>
-    <tr><td>2</td><td><code>q2</code></td><td><code>q2, X → q0, X, D</code></td><td><code>[X]Yb</code></td></tr>
-    <tr><td>3</td><td><code>q0</code></td><td><code>q0, Y → q4, Y, D</code></td><td><code>X[Y]b</code></td></tr>
-    <tr><td>4</td><td><code>q4</code></td><td><code>q4, b → q3, b, D</code></td><td><code>XY[b]</code></td></tr>
-    <tr><td>5</td><td><code>q3</code></td><td><code>q3, _ → qa, _, D</code></td><td><code>XYb[_]</code></td></tr>
-    <tr><td>6</td><td><code>qa</code></td><td><i>(sem regra → para em q<sub>a</sub>)</i></td><td><code>XYb_[_]</code></td></tr>
+    <tr><td>0</td><td><code>q0</code></td><td>—</td><td><code>[a]bb</code></td></tr>
+    <tr><td>1</td><td><code>q1</code></td><td><code>q0, a → q1, X, D</code></td><td><code>X[b]b</code></td></tr>
+    <tr><td>2</td><td><code>q2</code></td><td><code>q1, b → q2, Y, E</code></td><td><code>[X]Yb</code></td></tr>
+    <tr><td>3</td><td><code>q0</code></td><td><code>q2, X → q0, X, D</code></td><td><code>X[Y]b</code></td></tr>
+    <tr><td>4</td><td><code>q4</code></td><td><code>q0, Y → q4, Y, D</code></td><td><code>XY[b]</code></td></tr>
+    <tr><td>5</td><td><code>q3</code></td><td><code>q4, b → q3, b, D</code></td><td><code>XYb[_]</code></td></tr>
+    <tr><td>6</td><td><code>qa</code></td><td><code>q3, _ → qa, _, D</code></td><td><code>XYb_[_]</code></td></tr>
   </tbody>
 </table>
 <p><b>Total de passos:</b> 6 transições executadas (7 configurações, passos 0 a 6). Resultado: <b>ACEITA</b>.</p>
@@ -204,14 +205,14 @@
 <table class="trace">
   <thead><tr><th>Passo</th><th>Estado</th><th>Regra usada</th><th>Fita com a cabeça marcada</th></tr></thead>
   <tbody>
-    <tr><td>0</td><td><code>q0</code></td><td><code>q0, a → q1, X, D</code></td><td><code>[a]ab</code></td></tr>
-    <tr><td>1</td><td><code>q1</code></td><td><code>q1, a → q1, a, D</code></td><td><code>X[a]b</code></td></tr>
-    <tr><td>2</td><td><code>q1</code></td><td><code>q1, b → q2, Y, E</code></td><td><code>Xa[b]</code></td></tr>
-    <tr><td>3</td><td><code>q2</code></td><td><code>q2, a → q2, a, E</code></td><td><code>X[a]Y</code></td></tr>
-    <tr><td>4</td><td><code>q2</code></td><td><code>q2, X → q0, X, D</code></td><td><code>[X]aY</code></td></tr>
-    <tr><td>5</td><td><code>q0</code></td><td><code>q0, a → q1, X, D</code></td><td><code>X[a]Y</code></td></tr>
-    <tr><td>6</td><td><code>q1</code></td><td><code>q1, Y → q1, Y, D</code></td><td><code>XX[Y]</code></td></tr>
-    <tr><td>7</td><td><code>q1</code></td><td><i>(sem regra → para em q<sub>1</sub> ≠ q<sub>a</sub>)</i></td><td><code>XXY[_]</code></td></tr>
+    <tr><td>0</td><td><code>q0</code></td><td>—</td><td><code>[a]ab</code></td></tr>
+    <tr><td>1</td><td><code>q1</code></td><td><code>q0, a → q1, X, D</code></td><td><code>X[a]b</code></td></tr>
+    <tr><td>2</td><td><code>q1</code></td><td><code>q1, a → q1, a, D</code></td><td><code>Xa[b]</code></td></tr>
+    <tr><td>3</td><td><code>q2</code></td><td><code>q1, b → q2, Y, E</code></td><td><code>X[a]Y</code></td></tr>
+    <tr><td>4</td><td><code>q2</code></td><td><code>q2, a → q2, a, E</code></td><td><code>[X]aY</code></td></tr>
+    <tr><td>5</td><td><code>q0</code></td><td><code>q2, X → q0, X, D</code></td><td><code>X[a]Y</code></td></tr>
+    <tr><td>6</td><td><code>q1</code></td><td><code>q0, a → q1, X, D</code></td><td><code>XX[Y]</code></td></tr>
+    <tr><td>7</td><td><code>q1</code></td><td><code>q1, Y → q1, Y, D</code></td><td><code>XXY[_]</code></td></tr>
   </tbody>
 </table>
 <p><b>Total de passos:</b> 7 transições executadas (8 configurações, passos 0 a 7). Resultado: <b>REJEITA</b>.</p>
