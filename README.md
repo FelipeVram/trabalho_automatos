@@ -69,7 +69,15 @@ $$M = (Q, \Sigma, \Gamma, \delta, q_0, q_a)$$
 
 ## Classificação na Hierarquia de Chomsky
 
-A linguagem $L = \lbrace a^i b^j : j > i \ge 0 \rbrace$ é **Livre de Contexto (Tipo 2)** e **não é Regular** (pelo Lema do Bombeamento para linguagens regulares). Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
+A linguagem $L = \lbrace a^i b^j : j > i \ge 0 \rbrace$ é **Livre de Contexto (Tipo 2)** e **não é Regular**, como mostra o Lema do Bombeamento para linguagens regulares:
+
+1. Suponha que $L$ seja regular, com constante de bombeamento $p$.
+2. Tome $w = a^p b^{p+1}$. Como $w \in L$ e $|w| \ge p$, temos $w = xyz$ com $|xy| \le p$ e $|y| \ge 1$.
+3. Como $|xy| \le p$, o $y$ só tem `a`s: $y = a^k$, com $k \ge 1$.
+4. Bombeando para cima: $xy^2z = a^{p+k} b^{p+1}$. Como $p + k \ge p + 1$, a quantidade de `b` deixa de ser maior que a de `a`.
+5. Logo $xy^2z \notin L$, o que é uma contradição. Portanto $L$ não é regular.
+
+Uma máquina mais simples que bastaria para reconhecê-la é um **Autômato de Pilha Determinístico (APD)**.
 
 ---
 
@@ -105,17 +113,19 @@ gcc -Wall -Wextra -std=c11 -O2 mt_a3.c -o mt_a3
 
 ## Exemplos de Execução
 
+Cada linha mostra o estado e a fita **depois** de aplicar a regra daquela linha (a linha 0 é a configuração inicial).
+
 ### Entrada `abb` — ACEITA (6 transições)
 ```text
 Passo | Est. | Regra usada            | Fita
 ------+------+------------------------+----------------
-0     | q0   | q0, a -> q1, X, D      | [a]bb
-1     | q1   | q1, b -> q2, Y, E      | X[b]b
-2     | q2   | q2, X -> q0, X, D      | [X]Yb
-3     | q0   | q0, Y -> q4, Y, D      | X[Y]b
-4     | q4   | q4, b -> q3, b, D      | XY[b]
-5     | q3   | q3, _ -> qa, _, D      | XYb[_]
-6     | qa   | (sem regra -> para)    | XYb_[_]
+0     | q0   | —                      | [a]bb
+1     | q1   | q0, a -> q1, X, D      | X[b]b
+2     | q2   | q1, b -> q2, Y, E      | [X]Yb
+3     | q0   | q2, X -> q0, X, D      | X[Y]b
+4     | q4   | q0, Y -> q4, Y, D      | XY[b]
+5     | q3   | q4, b -> q3, b, D      | XYb[_]
+6     | qa   | q3, _ -> qa, _, D      | XYb_[_]
 Resultado: ACEITA (total: 6 transicoes)
 ```
 
@@ -123,13 +133,13 @@ Resultado: ACEITA (total: 6 transicoes)
 ```text
 Passo | Est. | Regra usada            | Fita
 ------+------+------------------------+----------------
-0     | q0   | q0, a -> q1, X, D      | [a]ab
-1     | q1   | q1, a -> q1, a, D      | X[a]b
-2     | q1   | q1, b -> q2, Y, E      | Xa[b]
-3     | q2   | q2, a -> q2, a, E      | X[a]Y
-4     | q2   | q2, X -> q0, X, D      | [X]aY
-5     | q0   | q0, a -> q1, X, D      | X[a]Y
-6     | q1   | q1, Y -> q1, Y, D      | XX[Y]
-7     | q1   | (sem regra -> para)    | XXY[_]
+0     | q0   | —                      | [a]ab
+1     | q1   | q0, a -> q1, X, D      | X[a]b
+2     | q1   | q1, a -> q1, a, D      | Xa[b]
+3     | q2   | q1, b -> q2, Y, E      | X[a]Y
+4     | q2   | q2, a -> q2, a, E      | [X]aY
+5     | q0   | q2, X -> q0, X, D      | X[a]Y
+6     | q1   | q0, a -> q1, X, D      | XX[Y]
+7     | q1   | q1, Y -> q1, Y, D      | XXY[_]
 Resultado: REJEITA (total: 7 transicoes)
 ```

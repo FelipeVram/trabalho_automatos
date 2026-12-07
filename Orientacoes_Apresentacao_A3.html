@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Orientações da Apresentação - Problema A3</title>
+<style>
+  @page { size: A4; margin: 18mm 15.875mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Open Sans", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.6;
+    color: #1e293b;
+    font-size-adjust: 0.5;
+  }
+  code {
+    font-family: Consolas, Inconsolata, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+    font-size-adjust: 0.49;
+    font-size: 9pt;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 0.5pt 3pt;
+    border-radius: 3pt;
+  }
+  p { margin: 0 0 8pt; }
+  sub, sup { font-size: 0.8em; line-height: 0; }
+
+  .header {
+    background: #0f172a;
+    border-radius: 8pt;
+    padding: 12pt 15pt 13pt;
+  }
+  .header .label {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #93c5fd;
+  }
+  .header h1 { font-size: 16pt; line-height: 1.35; margin: 3pt 0 2pt; color: #fff; }
+  .header .sub { font-size: 9.5pt; color: #cbd5e1; }
+  .header .sub code { font-size: 8.5pt; }
+
+  .golden {
+    margin-top: 12pt;
+    background: #fffbeb;
+    border: 0.7pt solid #fde68a;
+    border-left: 3px solid #d97706;
+    border-radius: 4pt;
+    padding: 9pt 12pt;
+  }
+  .golden p { margin: 0; }
+
+  h2 {
+    font-size: 12pt;
+    color: #0f172a;
+    margin: 16pt 0 9pt;
+    padding-bottom: 4pt;
+    border-bottom: 1.5pt solid #2563eb;
+    break-after: avoid;
+  }
+  h3 { font-size: 10.5pt; color: #1e40af; margin: 12pt 0 6pt; break-after: avoid; }
+  .page-break { break-before: page; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.55; margin-bottom: 8pt; }
+  th, td { border: 0.7pt solid #cbd5e1; padding: 5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  tr { break-inside: avoid; }
+  table.states th:nth-child(1) { width: 12%; }
+  table.states th:nth-child(2) { width: 34%; }
+  table.states td:nth-child(2) { font-weight: 700; color: #0f172a; }
+  table.qa th:nth-child(1) { width: 34%; }
+  table.qa td:nth-child(1) { font-weight: 700; color: #0f172a; }
+
+  .card {
+    border: 0.7pt solid #cbd5e1;
+    border-left: 3px solid #2563eb;
+    border-radius: 6pt;
+    padding: 8pt 11pt 10pt 12pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; margin-bottom: 4pt; }
+  .card-head h4 { font-size: 10.5pt; color: #0f172a; margin: 0; }
+  .time {
+    flex: none;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1e40af;
+    background: #e0e7ff;
+    border-radius: 10pt;
+    padding: 1pt 7pt;
+  }
+  .card p { margin: 0 0 6pt; }
+  .speech {
+    font-style: italic;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid #94a3b8;
+    padding: 6pt 10pt;
+  }
+  .card .speech { margin: 0; }
+
+  .tip {
+    background: #eff6ff;
+    border: 0.7pt solid #bfdbfe;
+    border-left: 3px solid #2563eb;
+    border-radius: 4pt;
+    padding: 9pt 12pt;
+    margin-top: 14pt;
+  }
+  .tip p { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">GUIA INTERNO DA EQUIPE · APRESENTAÇÃO 09/12/2026 (10 MIN NO QUADRO)</div>
+  <h1>Roteiro de Apresentação e Funcionamento — Problema A3</h1>
+  <div class="sub">Mais <code>b</code> do que <code>a</code> (L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }) · Equipe: Felipe, Enzo E., Enzo C., Henry, Tiago e Danilo</div>
+</div>
+
+<div class="golden">
+  <p><b>Regra de Ouro da Apresentação:</b> Na quarta-feira <b>09/12/2026</b>, <b>sem computador e sem consultar a ficha impressa</b>, a equipe tem 10 minutos no quadro. Todos os 6 integrantes devem falar e responder a pelo menos uma pergunta do professor. Sem a computação à mão no quadro, a atividade não pontua!</p>
+</div>
+
+<h2>1 · Entendendo a máquina do A3 em 1 minuto</h2>
+<p>O problema <b>A3</b> exige reconhecer todas as palavras formadas por zero ou mais <code>a</code>s seguidos de <code>b</code>s, onde a quantidade de <code>b</code>s é estritamente maior que a de <code>a</code>s (<i>j &gt; i ≥ 0</i>). Não envolve binário nem contas complexas: é a técnica clássica de <b>riscar em pares</b>!</p>
+
+<h3>Como funcionam os 6 estados (um passo lógico por estado)</h3>
+<table class="states">
+  <thead><tr><th>Estado</th><th>O que significa</th><th>O que faz na fita</th></tr></thead>
+  <tbody>
+    <tr><td><code>q0</code></td><td>Início do ciclo</td><td>Se vê <code>a</code>, risca como <code>X</code> e vai para <code>q1</code>. Se vê <code>Y</code>, acabaram os <code>a</code>s → vai para <code>q4</code>. Se vê <code>b</code>, não houve nenhum <code>a</code> e já achou <code>b</code> extra → vai para <code>q3</code>. Se vê <code>_</code> (vazio), para e rejeita.</td></tr>
+    <tr><td><code>q1</code></td><td>Procurando um <code>b</code></td><td>Pula <code>a</code> e <code>Y</code> andando para a Direita (<code>D</code>). Quando acha <code>b</code>, risca como <code>Y</code> e volta para a Esquerda (<code>E</code>) em <code>q2</code>. Se chegar no <code>_</code> sem achar <code>b</code>, faltou <code>b</code> → para e rejeita.</td></tr>
+    <tr><td><code>q2</code></td><td>Voltando até o <code>X</code></td><td>Pula <code>a</code> e <code>Y</code> andando para a Esquerda (<code>E</code>). Quando bate no <code>X</code>, dá um passo para a Direita (<code>D</code>) e volta para <code>q0</code>. <i>(Nunca cai fora da borda esquerda porque sempre existe um <code>X</code>!)</i></td></tr>
+    <tr><td><code>q4</code></td><td>Pulando <code>Y</code>s após os <code>a</code>s</td><td>Todos os <code>a</code>s já foram casados. Pula os <code>Y</code>s para a Direita. Se achar um <code>b</code> sobrando, vai para <code>q3</code>. Se achar <code>_</code> (<code>i = j</code>) ou <code>a</code> fora de ordem, para e rejeita.</td></tr>
+    <tr><td><code>q3</code></td><td>Validando os <code>b</code>s extras</td><td>Já confirmou que existe ao menos um <code>b</code> sobrando. Pula quaisquer outros <code>b</code>s para a Direita. Ao achar <code>_</code>, vai para <code>qa</code> (<b>ACEITA</b>). Se achar <code>a</code> fora de ordem, para e rejeita.</td></tr>
+    <tr><td><code>qa</code></td><td>Aceitação</td><td>Não tem regras de saída: a máquina para em <code>qa</code> e <b>ACEITA</b> a entrada.</td></tr>
+  </tbody>
+</table>
+
+<h2>2 · Roteiro detalhado: o que cada um dos 6 integrantes deve falar</h2>
+
+<div class="card">
+  <div class="card-head"><h4>1. Felipe Araújo — Abertura, Problema A3 e Alfabetos</h4><span class="time">~1 min 00 s</span></div>
+  <p><b>No quadro:</b> Escrever <i>"A3: L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }"</i>, <code>Σ = {a, b}</code>, <code>Γ = {a, b, X, Y, _}</code>, <code>q0</code> e <code>qa</code>.</p>
+  <p class="speech">"Bom dia, professor. Nossa equipe escolheu o problema A3, do nível A: reconhecer palavras no formato a<sup>i</sup>b<sup>j</sup> com estritamente mais b do que a (j &gt; i ≥ 0). Nossa Máquina de Turing é determinística, de fita única infinita à direita. O alfabeto de entrada é Σ = {a, b} e o alfabeto da fita é Γ = {a, b, X, Y, _}, onde X marca um 'a' já casado, Y marca um 'b' já casado e o underline representa o branco."</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h4>2. Enzo Emanoel — A Estratégia e os 6 Estados</h4><span class="time">~1 min 30 s</span></div>
+  <p><b>No quadro:</b> Escrever a lista dos 6 estados (<code>q0, q1, q2, q3, q4, qa</code>) e apontar para cada um enquanto explica.</p>
+  <p class="speech">"A estratégia da máquina é riscar pares de 'a' e 'b' até acabarem os 'a's, e então conferir se sobrou pelo menos um 'b' e nenhum 'a' fora de ordem. Temos 6 estados: q0 inicia cada rodada procurando um 'a'; q1 vai para a direita buscar um 'b' livre; q2 volta para a esquerda até o X mais recente; q4 pula os Ys depois que acabam os 'a's para ver se sobra algum 'b'; q3 garante que só existem 'b's até o branco; e qa é o estado de aceitação."</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h4>3. Enzo Capitani — Tabela de Regras (δ) no Quadro</h4><span class="time">~2 min 00 s</span></div>
+  <p><b>No quadro:</b> Escrever as 13 regras agrupadas por estado (fica muito fácil de lembrar em blocos: 3 de <code>q0</code>, 3 de <code>q1</code>, 3 de <code>q2</code>, 2 de <code>q4</code>, 2 de <code>q3</code>).</p>
+  <p class="speech">"Vou apresentar as 13 regras determinísticas da função δ. Em q0: lendo 'a', marca X e vai para q1 à direita; lendo Y, vai para q4 à direita; lendo 'b', vai direto para q3 à direita. Em q1: pula 'a' e Y para a direita, e ao achar 'b', marca Y e volta à esquerda em q2. Em q2: pula 'a' e Y para a esquerda até bater no X, dando um passo à direita para retornar a q0. Em q4: pula Y para a direita e, se achar 'b', vai para q3. Por fim, q3 pula os demais 'b's e, ao encontrar branco, vai para qa e aceita. Qualquer outro par não tem regra, então a máquina para e rejeita."</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h4>4. Henry Kanemoto — Execução à Mão no Quadro: <code>abb</code> (Aceita)</h4><span class="time">~2 min 00 s</span></div>
+  <p><b>No quadro:</b> Desenhar a fita <code>[a]bb_</code> e fazer cada um dos 6 passos atualizando a célula e a posição da cabeça em voz alta.</p>
+  <p class="speech">"Vou executar o primeiro exemplo obrigatório: abb, que tem um 'a' e dois 'b's, logo deve ser aceito. Passo 0: a fita começa [a]bb, em q0. Passo 1: em q0 lendo 'a', aplico q0, a → q1, X, D; fico em q1 com X[b]b. Passo 2: em q1 lendo 'b', aplico q1, b → q2, Y, E; marco o 'b' e volto, ficando em q2 com [X]Yb. Passo 3: em q2 lendo X, aplico q2, X → q0, X, D; avanço e fico em q0 com X[Y]b. Passo 4: em q0 lendo Y, aplico q0, Y → q4, Y, D; acabaram os 'a's e fico em q4 com XY[b]. Passo 5: em q4 lendo 'b', aplico q4, b → q3, b, D; achamos o 'b' excedente e fico em q3 com XYb[_]. Passo 6: em q3 lendo branco, aplico q3, _ → qa, _, D; chego em qa com XYb_[_]. Em qa não há regra, e a máquina para no estado de aceitação. Resultado: ACEITA em 6 passos."</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h4>5. Tiago Rabelo — Execução à Mão no Quadro: <code>aab</code> (Rejeita)</h4><span class="time">~2 min 00 s</span></div>
+  <p><b>No quadro:</b> Desenhar a fita <code>[a]ab_</code> e executar os 7 passos até travar em <code>q1</code> lendo branco.</p>
+  <p class="speech">"Agora executo o segundo exemplo obrigatório: aab, que tem dois 'a's e um 'b', logo deve ser rejeitado. Passo 0: a fita começa [a]ab, em q0. Passo 1: q0 lê 'a' → marca X, vai para q1 em X[a]b. Passo 2: q1 pula o segundo 'a' → Xa[b]. Passo 3: q1 lê 'b' → marca Y e volta em q2 para X[a]Y. Passo 4: q2 pula o 'a' para a esquerda → [X]aY. Passo 5: q2 bate no X e retorna a q0 em X[a]Y. Passo 6: q0 lê o segundo 'a' → marca X e vai para q1 em XX[Y]. Passo 7: q1 pula o Y para a direita → XXY[_]. Agora, em q1 lendo branco, não há regra definida porque faltou 'b' para casar o segundo 'a'. A máquina para em q1 ≠ qa. Resultado: REJEITA em 7 passos."</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h4>6. Danilo Assunção — Hierarquia de Chomsky e Fechamento</h4><span class="time">~1 min 30 s</span></div>
+  <p><b>No quadro:</b> Escrever <i>"Hierarquia: Livre de Contexto (APD bastaria)"</i> e encerrar abrindo para perguntas.</p>
+  <p class="speech">"Para concluir, a linguagem A3 é Livre de Contexto, mas não é Regular. A prova é pelo Lema do Bombeamento. Suponha que ela seja regular, com constante p. Pego a palavra a elevado a p, b elevado a p mais 1, que está em L. Ela se divide em xyz, com xy de tamanho no máximo p e y não vazio, então o y só tem 'a's: são k 'a's, com k pelo menos 1. Bombeando para cima, xy²z fica com p mais k 'a's e p mais 1 'b's. Como p mais k já é pelo menos p mais 1, os 'b's deixam de ser mais que os 'a's, e a palavra sai de L. Contradição: L não é regular. Uma máquina mais simples que bastaria seria um Autômato de Pilha Determinístico, empilhando cada 'a' e desempilhando a cada 'b' para verificar se sobra 'b' após a pilha esvaziar. Obrigado, professor, estamos prontos para as perguntas."</p>
+</div>
+
+<h2 class="page-break">3 · Preparação para a Arguição (Perguntas Prováveis do Professor)</h2>
+<p>Cada integrante precisa responder a pelo menos uma pergunta (2,0 pontos da nota). Treinem estas perguntas entre os 6:</p>
+<table class="qa">
+  <thead><tr><th>Pergunta provável</th><th>Resposta pronta e direta</th></tr></thead>
+  <tbody>
+    <tr><td>Por que vocês precisaram do estado <code>q4</code> em vez de deixar <code>q0</code> pular os <code>Y</code>s?</td><td>Porque se <code>q0</code> pulasse <code>Y</code> e depois encontrasse um <code>a</code> (como na entrada <code>ababb</code>), ele casaria esse <code>a</code> fora de ordem e aceitaria uma palavra que não é da forma <i>a<sup>i</sup>b<sup>j</sup></i>. Com <code>q4</code>, depois que vemos um <code>Y</code>, qualquer <code>a</code> faz a máquina parar e rejeitar.</td></tr>
+    <tr><td>O que acontece com a cadeia vazia ou com <code>aabb</code> (mesma quantidade)?</td><td>Na cadeia vazia, <code>q0</code> lê branco <code>_</code> e não tem regra → rejeita. Em <code>aabb</code>, os dois pares viram <code>XXYY</code>, depois <code>q0</code> vai para <code>q4</code>, pula os <code>Y</code>s e lê branco <code>_</code> em <code>q4</code> sem regra → rejeita.</td></tr>
+    <tr><td>O que acontece com <code>b</code> ou <code>bb</code> (sem nenhum <code>a</code>)?</td><td>Como <i>i = 0</i> e <i>j &gt; 0</i>, vale <i>j &gt; i</i>. Em <code>q0</code> lendo <code>b</code>, a máquina vai direto para <code>q3</code>, consome os demais <code>b</code>s e ao ler <code>_</code> vai para <code>qa</code> → <b>ACEITA</b>.</td></tr>
+    <tr><td>O que acontece com <code>ba</code> ou <code>aba</code> (fora de ordem)?</td><td>Em <code>ba</code>: <code>q0</code>(b)→<code>q3</code>(a), sem regra → <b>REJEITA</b>. Em <code>aba</code>: casa o primeiro <code>a</code> com <code>b</code> (<code>XYa</code>), <code>q0</code> vê <code>Y</code> e vai para <code>q4</code>, que lê <code>a</code> sem regra → <b>REJEITA</b>.</td></tr>
+    <tr><td>A cabeça pode cair para fora da fita à esquerda?</td><td>Não. O único estado que anda para a esquerda é <code>q2</code>, e só entramos em <code>q2</code> depois de <code>q0</code> já ter gravado um <code>X</code> na fita. Logo, <code>q2</code> sempre encontra esse <code>X</code> antes de chegar à borda esquerda.</td></tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  <p><b>Truque rápido para memorizar as 13 regras (Enzo Capitani e equipe):</b></p>
+  <p>• <b>Bloco q0 (3 regras):</b> <code>a→q1,X,D</code> &nbsp;|&nbsp; <code>Y→q4,Y,D</code> &nbsp;|&nbsp; <code>b→q3,b,D</code></p>
+  <p>• <b>Bloco q1 (3 regras):</b> <code>a→q1,a,D</code> &nbsp;|&nbsp; <code>Y→q1,Y,D</code> &nbsp;|&nbsp; <code>b→q2,Y,E</code></p>
+  <p>• <b>Bloco q2 (3 regras):</b> <code>a→q2,a,E</code> &nbsp;|&nbsp; <code>Y→q2,Y,E</code> &nbsp;|&nbsp; <code>X→q0,X,D</code></p>
+  <p>• <b>Bloco q4 (2 regras):</b> <code>Y→q4,Y,D</code> &nbsp;|&nbsp; <code>b→q3,b,D</code></p>
+  <p>• <b>Bloco q3 (2 regras):</b> <code>b→q3,b,D</code> &nbsp;|&nbsp; <code>_→qa,_,D</code></p>
+</div>
+
+</body>
+</html>
