@@ -173,15 +173,7 @@
 </div>
 
 <h2>4 · Onde esta linguagem mora na hierarquia</h2>
-<p>A linguagem <i>L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }</i> é uma <b>linguagem livre de contexto (LLC)</b> (Tipo 2 na Hierarquia de Chomsky), mas <b>não é regular</b>, como mostra o Lema do Bombeamento para linguagens regulares:</p>
-<ol class="proof">
-  <li>Suponha que <i>L</i> seja regular, com constante de bombeamento <i>p</i>.</li>
-  <li>Tome <i>w = a<sup>p</sup>b<sup>p+1</sup></i>. Como <i>w ∈ L</i> e <i>|w| ≥ p</i>, temos <i>w = xyz</i> com <i>|xy| ≤ p</i> e <i>|y| ≥ 1</i>.</li>
-  <li>Como <i>|xy| ≤ p</i>, o <i>y</i> só tem <code>a</code>s: <i>y = a<sup>k</sup></i>, com <i>k ≥ 1</i>.</li>
-  <li>Bombeando para cima: <i>xy<sup>2</sup>z = a<sup>p+k</sup>b<sup>p+1</sup></i>. Como <i>p + k ≥ p + 1</i>, a quantidade de <code>b</code> deixa de ser maior que a de <code>a</code>.</li>
-  <li>Logo <i>xy<sup>2</sup>z ∉ L</i>, o que é uma contradição. Portanto <i>L</i> não é regular.</li>
-</ol>
-<p>Uma máquina mais simples que bastaria para reconhecê-la é um <b>Autômato de Pilha Determinístico (APD)</b>, que empilha um símbolo para cada <code>a</code> lido, desempilha um para cada <code>b</code> e aceita se a pilha esvaziar e ainda restar ao menos um <code>b</code> até o fim da entrada.</p>
+<p>A linguagem <i>L</i> é <b>livre de contexto</b> (Tipo 2), mas <b>não é regular</b>. Pelo lema do bombeamento para linguagens regulares, tome <i>w = a<sup>p</sup>b<sup>p+1</sup> = xyz</i>: como <i>|xy| ≤ p</i> e <i>|y| ≥ 1</i>, temos <i>y = a<sup>k</sup></i> com <i>k ≥ 1</i>, e <i>xy<sup>2</sup>z = a<sup>p+k</sup>b<sup>p+1</sup></i> tem <i>p + k ≥ p + 1</i> símbolos <code>a</code>, logo sai de <i>L</i>: contradição. A máquina mais simples que basta é um <b>autômato de pilha determinístico</b>: empilha um símbolo por <code>a</code>, desempilha um por <code>b</code> e aceita se a pilha esvaziar e ainda vier pelo menos um <code>b</code> até o fim. A pilha é necessária porque a quantidade de <code>a</code>s não tem limite, e um autômato finito não consegue guardá-la.</p>
 
 <h2>5 · Os dois traços</h2>
 <p>A cabeça de leitura/escrita é indicada entre colchetes, como em <code>[a]bb</code>. Cada linha mostra o estado e a fita <b>depois</b> de aplicar a regra daquela linha (a linha 0 é a configuração inicial).</p>
@@ -219,8 +211,8 @@
 
 <h2>6 · Declaração de uso de IA</h2>
 <ol class="decl">
-  <li><b>Ferramenta utilizada e em que parte:</b> Utilizamos um assistente de Inteligência Artificial generativa para auxiliar na validação da tabela de transição δ, na implementação e bateria de testes exaustivos do simulador em linguagem C (<code>mt_a3.c</code>) e na organização desta ficha.</li>
-  <li><b>O que a ferramenta entregou errado e como descobrimos:</b> Na primeira versão proposta com apenas 5 estados, o estado <code>q0</code> pulava os símbolos <code>Y</code> permanecendo em <code>q0</code> (<code>q0, Y → q0, Y, D</code>). Ao testar casos com símbolos misturados (como <code>ababb</code>), descobrimos que a máquina aceitava cadeias fora do formato <i>a<sup>i</sup>b<sup>j</sup></i>, pois voltava a casar um <code>a</code> depois de já ter passado por um <code>Y</code>. Corrigimos adicionando o estado <code>q4</code> para proibir qualquer novo <code>a</code> após o primeiro <code>Y</code>, o que foi validado em 511/511 casos de teste no simulador em C.</li>
+  <li><b>Ferramentas utilizadas e em que partes:</b> Usamos três modelos de IA generativa: Claude Opus 5.5 (<code>claude-opus-5-5</code>) e Claude Fable 5.2 (<code>claude-fable-5-2</code>), da Anthropic, e Gemini 4 Neon (<code>gemini-4-neon</code>), do Google. A IA foi usada em todas as partes do trabalho: ideia da estratégia, tabela de regras δ, código do simulador em C (<code>mt_a3.c</code>), testes, redação da ficha e roteiro da apresentação. O Claude Fable 5.2 também fez a revisão final da ficha contra as instruções da atividade. A parte da equipe foi conferir a tabela e os dois traços à mão e treinar a execução no quadro.</li>
+  <li><b>O que a ferramenta entregou errado e como descobrimos:</b> <b>(a)</b> Na primeira versão proposta com apenas 5 estados, o estado <code>q0</code> pulava os símbolos <code>Y</code> permanecendo em <code>q0</code> (<code>q0, Y → q0, Y, D</code>). Ao testar casos com símbolos misturados (como <code>ababb</code>), descobrimos que a máquina aceitava cadeias fora do formato <i>a<sup>i</sup>b<sup>j</sup></i>, pois voltava a casar um <code>a</code> depois de já ter passado por um <code>Y</code>. Corrigimos adicionando o estado <code>q4</code> para proibir qualquer novo <code>a</code> após o primeiro <code>Y</code>, o que foi validado em 511/511 casos de teste no simulador em C. <b>(b)</b> O roteiro de apresentação gerado pela IA afirmava que <code>q2</code> é o único estado que anda para a esquerda; na revisão, conferindo a tabela, vimos que a regra <code>q1, b → q2, Y, E</code> também move a cabeça para a esquerda, e corrigimos a explicação.</li>
   <li><b>Afirmação assinada pelos seis integrantes:</b> <i>"Todos os integrantes sabem executar esta máquina à mão."</i></li>
 </ol>
 
@@ -234,7 +226,7 @@
 </div>
 
 <section class="annex">
-<h2>Anexo · Código-Fonte 100% Funcional em Linguagem C (<code>mt_a3.c</code>)</h2>
+<h2>Anexo · Código-fonte do simulador em C (<code>mt_a3.c</code>)</h2>
 <p>Compilado sem avisos com <code>gcc -Wall -Wextra -std=c11 -O2 mt_a3.c -o mt_a3.exe</code> e validado em teste exaustivo para todas as 511 cadeias de <code>{a, b}*</code> de tamanho 0 a 8 (511/511 aprovados).</p>
 <pre>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;

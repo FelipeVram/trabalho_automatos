@@ -25,7 +25,9 @@ Atividade em equipe desenvolvida para a disciplina de Linguagens Formais e Autô
 | :--- | :--- |
 | `mt_a3.c` | Simulador completo da Máquina de Turing em C (fita e entrada com alocação dinâmica, modo interativo e bateria de 511 testes). |
 | `Ficha_Entrega_A3.pdf` | Ficha oficial de entrega contendo a tupla formal, tabela de regras, classificação na Hierarquia de Chomsky, traços obrigatórios, declaração de uso de IA e código-fonte. |
+| `Ficha_Entrega_A3.html` | Código-fonte HTML da ficha oficial de entrega. |
 | `Orientacoes_Apresentacao_A3.pdf` | Roteiro de apresentação para os 6 integrantes, explicação didática dos estados e banco de perguntas para arguição. |
+| `Orientacoes_Apresentacao_A3.html` | Código-fonte HTML do roteiro de apresentação e orientações da equipe. |
 
 ---
 

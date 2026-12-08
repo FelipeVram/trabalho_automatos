@@ -145,39 +145,39 @@
 <h2>2 · Roteiro detalhado: o que cada um dos 6 integrantes deve falar</h2>
 
 <div class="card">
-  <div class="card-head"><h4>1. Felipe Araújo — Abertura, Problema A3 e Alfabetos</h4><span class="time">~1 min 00 s</span></div>
+  <div class="card-head"><h4>1. Felipe Araújo — Abertura, Problema A3 e Alfabetos</h4><span class="time">~45 s</span></div>
   <p><b>No quadro:</b> Escrever <i>"A3: L = { a<sup>i</sup>b<sup>j</sup> : j &gt; i ≥ 0 }"</i>, <code>Σ = {a, b}</code>, <code>Γ = {a, b, X, Y, _}</code>, <code>q0</code> e <code>qa</code>.</p>
   <p class="speech">"Bom dia, professor. Nossa equipe escolheu o problema A3, do nível A: reconhecer palavras no formato a<sup>i</sup>b<sup>j</sup> com estritamente mais b do que a (j &gt; i ≥ 0). Nossa Máquina de Turing é determinística, de fita única infinita à direita. O alfabeto de entrada é Σ = {a, b} e o alfabeto da fita é Γ = {a, b, X, Y, _}, onde X marca um 'a' já casado, Y marca um 'b' já casado e o underline representa o branco."</p>
 </div>
 
 <div class="card">
-  <div class="card-head"><h4>2. Enzo Emanoel — A Estratégia e os 6 Estados</h4><span class="time">~1 min 30 s</span></div>
+  <div class="card-head"><h4>2. Enzo Emanoel — A Estratégia e os 6 Estados</h4><span class="time">~1 min 00 s</span></div>
   <p><b>No quadro:</b> Escrever a lista dos 6 estados (<code>q0, q1, q2, q3, q4, qa</code>) e apontar para cada um enquanto explica.</p>
   <p class="speech">"A estratégia da máquina é riscar pares de 'a' e 'b' até acabarem os 'a's, e então conferir se sobrou pelo menos um 'b' e nenhum 'a' fora de ordem. Temos 6 estados: q0 inicia cada rodada procurando um 'a'; q1 vai para a direita buscar um 'b' livre; q2 volta para a esquerda até o X mais recente; q4 pula os Ys depois que acabam os 'a's para ver se sobra algum 'b'; q3 garante que só existem 'b's até o branco; e qa é o estado de aceitação."</p>
 </div>
 
 <div class="card">
-  <div class="card-head"><h4>3. Enzo Capitani — Tabela de Regras (δ) no Quadro</h4><span class="time">~2 min 00 s</span></div>
+  <div class="card-head"><h4>3. Enzo Capitani — Tabela de Regras (δ) no Quadro</h4><span class="time">~1 min 45 s</span></div>
   <p><b>No quadro:</b> Escrever as 13 regras agrupadas por estado (fica muito fácil de lembrar em blocos: 3 de <code>q0</code>, 3 de <code>q1</code>, 3 de <code>q2</code>, 2 de <code>q4</code>, 2 de <code>q3</code>).</p>
   <p class="speech">"Vou apresentar as 13 regras determinísticas da função δ. Em q0: lendo 'a', marca X e vai para q1 à direita; lendo Y, vai para q4 à direita; lendo 'b', vai direto para q3 à direita. Em q1: pula 'a' e Y para a direita, e ao achar 'b', marca Y e volta à esquerda em q2. Em q2: pula 'a' e Y para a esquerda até bater no X, dando um passo à direita para retornar a q0. Em q4: pula Y para a direita e, se achar 'b', vai para q3. Por fim, q3 pula os demais 'b's e, ao encontrar branco, vai para qa e aceita. Qualquer outro par não tem regra, então a máquina para e rejeita."</p>
 </div>
 
 <div class="card">
-  <div class="card-head"><h4>4. Henry Kanemoto — Execução à Mão no Quadro: <code>abb</code> (Aceita)</h4><span class="time">~2 min 00 s</span></div>
+  <div class="card-head"><h4>4. Henry Kanemoto — Execução à Mão no Quadro: <code>abb</code> (Aceita)</h4><span class="time">~1 min 45 s</span></div>
   <p><b>No quadro:</b> Desenhar a fita <code>[a]bb_</code> e fazer cada um dos 6 passos atualizando a célula e a posição da cabeça em voz alta.</p>
   <p class="speech">"Vou executar o primeiro exemplo obrigatório: abb, que tem um 'a' e dois 'b's, logo deve ser aceito. Passo 0: a fita começa [a]bb, em q0. Passo 1: em q0 lendo 'a', aplico q0, a → q1, X, D; fico em q1 com X[b]b. Passo 2: em q1 lendo 'b', aplico q1, b → q2, Y, E; marco o 'b' e volto, ficando em q2 com [X]Yb. Passo 3: em q2 lendo X, aplico q2, X → q0, X, D; avanço e fico em q0 com X[Y]b. Passo 4: em q0 lendo Y, aplico q0, Y → q4, Y, D; acabaram os 'a's e fico em q4 com XY[b]. Passo 5: em q4 lendo 'b', aplico q4, b → q3, b, D; achamos o 'b' excedente e fico em q3 com XYb[_]. Passo 6: em q3 lendo branco, aplico q3, _ → qa, _, D; chego em qa com XYb_[_]. Em qa não há regra, e a máquina para no estado de aceitação. Resultado: ACEITA em 6 passos."</p>
 </div>
 
 <div class="card">
-  <div class="card-head"><h4>5. Tiago Rabelo — Execução à Mão no Quadro: <code>aab</code> (Rejeita)</h4><span class="time">~2 min 00 s</span></div>
+  <div class="card-head"><h4>5. Tiago Rabelo — Execução à Mão no Quadro: <code>aab</code> (Rejeita)</h4><span class="time">~1 min 45 s</span></div>
   <p><b>No quadro:</b> Desenhar a fita <code>[a]ab_</code> e executar os 7 passos até travar em <code>q1</code> lendo branco.</p>
-  <p class="speech">"Agora executo o segundo exemplo obrigatório: aab, que tem dois 'a's e um 'b', logo deve ser rejeitado. Passo 0: a fita começa [a]ab, em q0. Passo 1: q0 lê 'a' → marca X, vai para q1 em X[a]b. Passo 2: q1 pula o segundo 'a' → Xa[b]. Passo 3: q1 lê 'b' → marca Y e volta em q2 para X[a]Y. Passo 4: q2 pula o 'a' para a esquerda → [X]aY. Passo 5: q2 bate no X e retorna a q0 em X[a]Y. Passo 6: q0 lê o segundo 'a' → marca X e vai para q1 em XX[Y]. Passo 7: q1 pula o Y para a direita → XXY[_]. Agora, em q1 lendo branco, não há regra definida porque faltou 'b' para casar o segundo 'a'. A máquina para em q1 ≠ qa. Resultado: REJEITA em 7 passos."</p>
+  <p class="speech">"Agora executo o segundo exemplo obrigatório: aab, que tem dois 'a's e um 'b', logo deve ser rejeitado. Passo 0: a fita começa [a]ab, em q0. Passo 1: em q0 lendo 'a', aplico q0, a → q1, X, D; marco o primeiro 'a' e fico em q1 com X[a]b. Passo 2: em q1 lendo 'a', aplico q1, a → q1, a, D; pulo esse 'a' porque estou procurando um 'b', e fico em q1 com Xa[b]. Passo 3: em q1 lendo 'b', aplico q1, b → q2, Y, E; caso o par marcando o 'b' e volto, ficando em q2 com X[a]Y. Passo 4: em q2 lendo 'a', aplico q2, a → q2, a, E; continuo voltando e fico em q2 com [X]aY. Passo 5: em q2 lendo X, aplico q2, X → q0, X, D; achei o X, avanço e fico em q0 com X[a]Y. Passo 6: em q0 lendo 'a', aplico q0, a → q1, X, D; marco o segundo 'a' e fico em q1 com XX[Y]. Passo 7: em q1 lendo Y, aplico q1, Y → q1, Y, D; pulo o 'b' já casado e fico em q1 com XXY[_]. Agora, em q1 lendo branco, não há regra: faltou 'b' para casar o segundo 'a'. A máquina para em q1, que não é qa. Resultado: REJEITA em 7 passos."</p>
 </div>
 
 <div class="card">
-  <div class="card-head"><h4>6. Danilo Assunção — Hierarquia de Chomsky e Fechamento</h4><span class="time">~1 min 30 s</span></div>
+  <div class="card-head"><h4>6. Danilo Assunção — Hierarquia de Chomsky e Fechamento</h4><span class="time">~1 min 00 s</span></div>
   <p><b>No quadro:</b> Escrever <i>"Hierarquia: Livre de Contexto (APD bastaria)"</i> e encerrar abrindo para perguntas.</p>
-  <p class="speech">"Para concluir, a linguagem A3 é Livre de Contexto, mas não é Regular. A prova é pelo Lema do Bombeamento. Suponha que ela seja regular, com constante p. Pego a palavra a elevado a p, b elevado a p mais 1, que está em L. Ela se divide em xyz, com xy de tamanho no máximo p e y não vazio, então o y só tem 'a's: são k 'a's, com k pelo menos 1. Bombeando para cima, xy²z fica com p mais k 'a's e p mais 1 'b's. Como p mais k já é pelo menos p mais 1, os 'b's deixam de ser mais que os 'a's, e a palavra sai de L. Contradição: L não é regular. Uma máquina mais simples que bastaria seria um Autômato de Pilha Determinístico, empilhando cada 'a' e desempilhando a cada 'b' para verificar se sobra 'b' após a pilha esvaziar. Obrigado, professor, estamos prontos para as perguntas."</p>
+  <p class="speech">"Para concluir: a linguagem A3 é livre de contexto, mas não é regular. A prova é pelo lema do bombeamento: pego a palavra a elevado a p, b elevado a p mais 1, que está em L. Como xy tem tamanho no máximo p, o y só tem 'a's. Bombeando, entra pelo menos mais um 'a', e os 'b's deixam de ser maioria: a palavra sai de L, contradição. Por ser livre de contexto, basta uma máquina mais simples, um autômato de pilha determinístico: empilha a cada 'a', desempilha a cada 'b' e aceita se sobrar 'b'. Obrigado, professor, estamos prontos para as perguntas."</p>
 </div>
 
 <h2 class="page-break">3 · Preparação para a Arguição (Perguntas Prováveis do Professor)</h2>
@@ -189,7 +189,11 @@
     <tr><td>O que acontece com a cadeia vazia ou com <code>aabb</code> (mesma quantidade)?</td><td>Na cadeia vazia, <code>q0</code> lê branco <code>_</code> e não tem regra → rejeita. Em <code>aabb</code>, os dois pares viram <code>XXYY</code>, depois <code>q0</code> vai para <code>q4</code>, pula os <code>Y</code>s e lê branco <code>_</code> em <code>q4</code> sem regra → rejeita.</td></tr>
     <tr><td>O que acontece com <code>b</code> ou <code>bb</code> (sem nenhum <code>a</code>)?</td><td>Como <i>i = 0</i> e <i>j &gt; 0</i>, vale <i>j &gt; i</i>. Em <code>q0</code> lendo <code>b</code>, a máquina vai direto para <code>q3</code>, consome os demais <code>b</code>s e ao ler <code>_</code> vai para <code>qa</code> → <b>ACEITA</b>.</td></tr>
     <tr><td>O que acontece com <code>ba</code> ou <code>aba</code> (fora de ordem)?</td><td>Em <code>ba</code>: <code>q0</code>(b)→<code>q3</code>(a), sem regra → <b>REJEITA</b>. Em <code>aba</code>: casa o primeiro <code>a</code> com <code>b</code> (<code>XYa</code>), <code>q0</code> vê <code>Y</code> e vai para <code>q4</code>, que lê <code>a</code> sem regra → <b>REJEITA</b>.</td></tr>
-    <tr><td>A cabeça pode cair para fora da fita à esquerda?</td><td>Não. O único estado que anda para a esquerda é <code>q2</code>, e só entramos em <code>q2</code> depois de <code>q0</code> já ter gravado um <code>X</code> na fita. Logo, <code>q2</code> sempre encontra esse <code>X</code> antes de chegar à borda esquerda.</td></tr>
+    <tr><td>A cabeça pode cair para fora da fita à esquerda?</td><td>Não. Só duas situações movem a cabeça para a esquerda: a regra <code>q1, b → q2, Y, E</code> e as regras de <code>q2</code> que pulam <code>a</code> e <code>Y</code>. Nas duas, <code>q0</code> já gravou um <code>X</code> mais à esquerda, e <code>q2</code> para nesse <code>X</code> antes da borda.</td></tr>
+    <tr><td>Por que <code>q2</code> não tem regra para <code>b</code>?</td><td>Porque <code>q1</code> sempre marca o primeiro <code>b</code> livre; à esquerda dele só existem <code>a</code>, <code>Y</code> e <code>X</code>.</td></tr>
+    <tr><td>Por que dois símbolos de marcação (<code>X</code> e <code>Y</code>)?</td><td>O <code>X</code> é onde <code>q2</code> para de voltar; o <code>Y</code> diz a <code>q0</code> que os <code>a</code>s acabaram. Com um símbolo só, <code>q2</code> pararia no <code>b</code> que acabou de marcar.</td></tr>
+    <tr><td>Quantos passos para uma entrada de tamanho <i>n</i>?</td><td>Cada par custa uma ida e uma volta, e há até <i>n/2</i> pares: ordem de <i>n<sup>2</sup></i>.</td></tr>
+    <tr><td>Rode a máquina para <code>aabbb</code>.</td><td>Dois ciclos deixam <code>XXYYb</code>; <code>q0</code> lê <code>Y</code> e vai para <code>q4</code>, que pula o outro <code>Y</code>, acha o <code>b</code> sobrando e vai para <code>q3</code>, que lê o branco e vai para <code>qa</code>. <b>ACEITA</b> em 14 passos.</td></tr>
   </tbody>
 </table>
 
@@ -200,6 +204,16 @@
   <p>• <b>Bloco q2 (3 regras):</b> <code>a→q2,a,E</code> &nbsp;|&nbsp; <code>Y→q2,Y,E</code> &nbsp;|&nbsp; <code>X→q0,X,D</code></p>
   <p>• <b>Bloco q4 (2 regras):</b> <code>Y→q4,Y,D</code> &nbsp;|&nbsp; <code>b→q3,b,D</code></p>
   <p>• <b>Bloco q3 (2 regras):</b> <code>b→q3,b,D</code> &nbsp;|&nbsp; <code>_→qa,_,D</code></p>
+</div>
+
+<div class="tip">
+  <p><b>Treino para a entrada escolhida pelo professor (vale 3,0 pontos):</b> todos devem rodar estas entradas à mão, sem olhar a ficha.</p>
+  <p>• <code>aabbb</code> — aceita, 14 passos</p>
+  <p>• <code>abbb</code> — aceita</p>
+  <p>• <code>b</code> — aceita</p>
+  <p>• <code>aabb</code> — rejeita em <code>q4</code> lendo branco</p>
+  <p>• <code>abab</code> — rejeita em <code>q4</code> lendo <code>a</code></p>
+  <p>• cadeia vazia — rejeita em <code>q0</code></p>
 </div>
 
 </body>
